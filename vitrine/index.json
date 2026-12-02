@@ -1,7 +1,14 @@
 {
-  "atualizado_em": "2026-12-02T01:42:42-03:00",
-  "total": 2,
+  "atualizado_em": "2026-12-02T12:03:03-03:00",
+  "total": 3,
   "itens": [
+    {
+      "arquivo": "vitrine/20261202-1202_1zmHXbUV.jpg",
+      "url": "https://raw.githubusercontent.com/jotoscano26-beep/Spiderofart/main/vitrine/20261202-1202_1zmHXbUV.jpg",
+      "publicado_em": "2026-12-02T12:02:56-03:00",
+      "origem": "IMG_20260106_123849.jpg",
+      "drive_id": "1zmHXbUVXDxkQY-lyveqOcUOIZnFyE-Mu"
+    },
     {
       "arquivo": "vitrine/20261202-0142_1Zg5vqpk.jpg",
       "url": "https://raw.githubusercontent.com/jotoscano26-beep/Spiderofart/main/vitrine/20261202-0142_1Zg5vqpk.jpg",
