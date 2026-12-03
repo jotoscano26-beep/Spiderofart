@@ -54,6 +54,16 @@ def validar(doc: dict, agora: datetime | None = None) -> list[str]:
     if not isinstance(doc.get("rev"), int):
         e.append("raiz: rev ausente")
     ur = doc.get("ultimo_run")
+    cfg = doc.get("config")
+    if not isinstance(cfg, dict):
+        e.append("raiz: config ausente")
+    
+    # 1-3 posts/dia limit protection
+    publicados = [it for it in itens if it.get("status") == "publicado"]
+    recentes = [it for it in publicados if _dt(it.get("publicado_em")) and _dt(it.get("publicado_em")) > agora - timedelta(hours=24)]
+    if len(recentes) > 3:
+        e.append(f"PROTECAO_DAILY_LIMIT: {len(recentes)} posts nas ultimas 24h (maximo 3)")
+    
     if not isinstance(ur, dict):
         e.append("raiz: ultimo_run ausente (sem ele nao existe deteccao de cron travado)")
     else:
