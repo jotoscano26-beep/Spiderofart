@@ -18,6 +18,10 @@ from pathlib import Path
 
 PROJ = Path(__file__).resolve().parent
 STATUS = {"novo", "editado", "hospedado", "publicado", "erro", "arquivado"}
+FASES = {"drive", "media", "render", "upload", "hash", "container", "publish", "limite"}
+DONO_DA_FASE = {"drive": "pavao", "media": "pavao", "render": "pavao",
+                "upload": "tecedora", "hash": "tecedora",
+                "container": "saltadora", "publish": "saltadora", "limite": "saltadora"}
 TIPO = {"feed": "IMAGE", "story": "STORIES", "reel": "REELS", "carrossel": "CAROUSEL"}
 RAW = "https://raw.githubusercontent.com/"
 MAX_BYTES = 8 * 1024 * 1024
@@ -49,6 +53,16 @@ def validar(doc: dict, agora: datetime | None = None) -> list[str]:
         e.append("raiz: schema != 1")
     if not isinstance(doc.get("rev"), int):
         e.append("raiz: rev ausente")
+    ur = doc.get("ultimo_run")
+    if not isinstance(ur, dict):
+        e.append("raiz: ultimo_run ausente (sem ele nao existe deteccao de cron travado)")
+    else:
+        for bot in ("pavao", "tecedora", "saltadora"):
+            v = ur.get(bot)
+            if v is not None and not _dt(v):
+                e.append(f"raiz: ultimo_run.{bot} nao e data ISO")
+            elif _dt(v) and _dt(v) > agora:
+                e.append(f"raiz: ultimo_run.{bot} no futuro")
     itens = doc.get("itens")
     if not isinstance(itens, list):
         return e + ["raiz: itens nao e lista"]
@@ -61,6 +75,12 @@ def validar(doc: dict, agora: datetime | None = None) -> list[str]:
         st = it.get("status")
         if st not in STATUS:
             e.append(f"{pid}: status invalido {st!r}")
+
+        criado, atual = _dt(it.get("criado_em")), _dt(it.get("atualizado_em"))
+        if not criado:
+            e.append(f"{pid}: criado_em ausente (gravado no 'novo', nunca reescrito)")
+        elif atual and criado > atual:
+            e.append(f"{pid}: criado_em posterior a atualizado_em")
 
         chave = (str(it.get("id")), int(it.get("versao") or 0))
         if chave in vistos:
@@ -152,6 +172,10 @@ def validar(doc: dict, agora: datetime | None = None) -> list[str]:
             ea = it.get("erro_api")
             if ea is not None and not isinstance(ea, dict):
                 e.append(f"{pid}: erro_api deve ser objeto {code,subcode,message,fase}")
+            elif isinstance(ea, dict):
+                fase = ea.get("fase")
+                if fase is not None and fase not in FASES:
+                    e.append(f"{pid}: erro_api.fase {fase!r} nao roteia para dono nenhum")
 
     for g, ordens in filhos.items():
         esperado = max(ordens) if ordens else 0
@@ -160,9 +184,40 @@ def validar(doc: dict, agora: datetime | None = None) -> list[str]:
     return e
 
 
+def stalls(doc: dict, agora: datetime | None = None) -> list[str]:
+    """Dead-man's switch derivado: bot travado nao gera erro, gera silencio.
+
+    Regra da aranha-mae: peca parada 24h no status do dono = dono travado.
+    """
+    agora = agora or datetime.now().astimezone()
+    ur = doc.get("ultimo_run") or {}
+    out: list[str] = []
+    for bot, limite in (("pavao", 26), ("tecedora", 26), ("saltadora", 26)):
+        t = _dt(ur.get(bot))
+        if t is None:
+            out.append(f"{bot}: nunca rodou (ultimo_run vazio)")
+        elif agora - t > timedelta(hours=limite):
+            horas = (agora - t).total_seconds() / 3600
+            out.append(f"{bot}: ultimo run ha {horas:.1f}h (limite {limite}h)")
+    dono_do_status = {"novo": "pavao", "editado": "tecedora", "hospedado": "saltadora"}
+    for it in doc.get("itens", []):
+        st = it.get("status")
+        if st in dono_do_status:
+            ref = _dt(it.get("criado_em") if st == "novo" else
+                      it.get("hospedado_em") if st == "hospedado" else it.get("atualizado_em"))
+            if ref and agora - ref > timedelta(hours=24):
+                out.append(f"{it.get('id')}#v{it.get('versao')}: {st} parado ha "
+                           f"{(agora-ref).total_seconds()/3600:.1f}h -> {dono_do_status[st]}")
+    return out
+
+
 def main(argv: list[str]) -> int:
     alvo = Path(argv[1]) if len(argv) > 1 else PROJ / "pipeline.json"
     doc = json.loads(alvo.read_text(encoding="utf-8"))
+    if "--stalls" in argv:
+        achados = stalls(doc)
+        print("\n".join(achados) if achados else "nenhum stall")
+        return 1 if achados else 0
     erros = validar(doc)
     if erros:
         print(f"RECUSADO {alvo.name}: {len(erros)} violacao(oes)")
