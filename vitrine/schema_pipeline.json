@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "pipeline.json — cadeia de postagem spider.of.art",
+  "version": 1,
+  "x-dono": "tecedora",
+  "x-regra-escrita": "cada bot le uma vez, altera SO os campos que possui, grava via Contents API com o sha do blob; 409 -> rele uma vez; rev incrementa sempre",
+  "type": "object",
+  "required": ["schema", "rev", "atualizado_em", "itens"],
+  "properties": {
+    "schema": {"const": 1},
+    "rev": {"type": "integer", "minimum": 0},
+    "atualizado_em": {"type": "string", "format": "date-time"},
+    "itens": {"type": "array", "items": {"$ref": "#/definitions/peca"}}
+  },
+  "definitions": {
+    "peca": {
+      "type": "object",
+      "required": ["id", "versao", "formato", "tipo_midia", "status", "rev", "atualizado_em"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$", "x-dono": "pavao",
+               "description": "slug deterministico do arquivo fonte; nunca aleatorio"},
+        "versao": {"type": "integer", "minimum": 1, "x-dono": "pavao"},
+        "rev": {"type": "integer", "minimum": 0, "x-dono": "tecedora"},
+        "atualizado_em": {"type": "string", "format": "date-time"},
+        "status": {"enum": ["novo", "editado", "hospedado", "publicado", "erro", "arquivado"]},
+
+        "formato": {"enum": ["feed", "reel", "story", "carrossel"], "x-dono": "aranha-mae"},
+        "tipo_midia": {"enum": ["IMAGE", "REELS", "STORIES", "CAROUSEL"], "x-dono": "saltadora"},
+
+        "origem": {"enum": ["drive", "design_novo"], "x-dono": "pavao"},
+        "arquivo_drive": {"type": ["string", "null"], "x-dono": "pavao"},
+        "drive_id": {"type": ["string", "null"], "x-dono": "pavao"},
+
+        "nome_arquivo": {"type": "string", "pattern": "^peca-[a-z0-9-]+-v[0-9]+\\.(jpg|mp4)$", "x-dono": "pavao",
+                         "description": "nome versionado; versao nova = nome novo = CDN sem cache stale"},
+        "mime": {"enum": ["image/jpeg", "video/mp4"], "x-dono": "pavao"},
+        "dimensoes": {"type": "string", "pattern": "^[0-9]{3,4}x[0-9]{3,4}$", "x-dono": "pavao",
+                      "description": "FINAL, pos-crop"},
+        "bytes": {"type": "integer", "minimum": 1, "maximum": 8388608, "x-dono": "pavao"},
+        "duracao_seg": {"type": ["number", "null"], "minimum": 0, "x-dono": "pavao"},
+        "crop": {"type": ["string", "null"], "x-dono": "pavao"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$", "x-dono": "pavao"},
+        "legenda": {"type": "string", "maxLength": 2200, "x-dono": "pavao",
+                    "description": "congelada no editado; mudar texto = nova versao"},
+        "capa_seg": {"type": "integer", "minimum": 0, "default": 0, "x-dono": "pavao"},
+        "share_to_feed": {"type": "boolean", "default": true, "x-dono": "saltadora"},
+
+        "grupo_id": {"type": ["string", "null"], "x-dono": "pavao"},
+        "ordem": {"type": ["integer", "null"], "minimum": 1, "x-dono": "pavao"},
+        "total_filhos": {"type": ["integer", "null"], "minimum": 2, "maximum": 10, "x-dono": "pavao"},
+
+        "nome_gh": {"type": ["string", "null"], "x-dono": "tecedora"},
+        "url_gh": {"type": ["string", "null"], "x-dono": "tecedora",
+                   "description": "raw do BINARIO; so existe em hospedado/publicado/arquivado"},
+        "sha256_servido": {"type": ["string", "null"], "x-dono": "tecedora"},
+        "hospedado_em": {"type": ["string", "null"], "x-dono": "tecedora"},
+        "removido_em": {"type": ["string", "null"], "x-dono": "tecedora"},
+
+        "ig_container_id": {"type": ["string", "null"], "x-dono": "saltadora"},
+        "container_criado_em": {"type": ["string", "null"], "x-dono": "saltadora"},
+        "ig_media_id": {"type": ["string", "null"], "x-dono": "saltadora"},
+        "permalink": {"type": ["string", "null"], "x-dono": "saltadora",
+                      "description": "nulo em STORIES"},
+        "publicado_em": {"type": ["string", "null"], "x-dono": "saltadora"},
+        "tentativas": {"type": "integer", "minimum": 0, "maximum": 3, "x-dono": "saltadora"},
+        "erro_api": {
+          "type": ["object", "null"], "x-dono": "saltadora",
+          "properties": {"code": {"type": ["integer", "null"]},
+                         "subcode": {"type": ["integer", "null"]},
+                         "message": {"type": ["string", "null"]},
+                         "fase": {"enum": ["container", "publish", "limite", null]}}
+        },
+        "erro": {"type": ["string", "null"], "description": "mensagem legivel do dono que falhou"}
+      }
+    }
+  }
+}
