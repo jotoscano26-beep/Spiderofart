@@ -10,7 +10,8 @@
     "rev",
     "atualizado_em",
     "itens",
-    "ultimo_run"
+    "ultimo_run",
+    "config"
   ],
   "properties": {
     "schema": {
@@ -54,6 +55,30 @@
             "null"
           ],
           "format": "date-time"
+        }
+      }
+    },
+    "config": {
+      "type": "object",
+      "properties": {
+        "daily_limit": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "integer"
+            },
+            "max": {
+              "type": "integer"
+            }
+          }
+        },
+        "peak_hours": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 23
+          }
         }
       }
     }
