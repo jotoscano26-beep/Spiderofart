@@ -1,7 +1,14 @@
 {
-  "atualizado_em": "2026-12-04T00:00:37-03:00",
+  "atualizado_em": "2026-12-04T12:00:21-03:00",
   "total": 7,
   "itens": [
+    {
+      "arquivo": "vitrine/20261204-1200_1VoZDUpX.jpg",
+      "url": "https://raw.githubusercontent.com/jotoscano26-beep/Spiderofart/main/vitrine/20261204-1200_1VoZDUpX.jpg",
+      "publicado_em": "2026-12-04T12:00:12-03:00",
+      "origem": "IMG_20260110_151458.jpg",
+      "drive_id": "1VoZDUpXn-3sGK7poM0Hq9Uk2nHR-3-Ga"
+    },
     {
       "arquivo": "vitrine/20261204-0000_1qzL5fX2.jpg",
       "url": "https://raw.githubusercontent.com/jotoscano26-beep/Spiderofart/main/vitrine/20261204-0000_1qzL5fX2.jpg",
@@ -43,13 +50,6 @@
       "publicado_em": "2026-12-02T01:42:34-03:00",
       "origem": "Encomenda Larissa, doguinhos",
       "drive_id": "1Zg5vqpkuqRIF7OehAZ0fC0N0UDYkTumW"
-    },
-    {
-      "arquivo": "vitrine/20261202-0141_1xD3a0t5.jpg",
-      "url": "https://raw.githubusercontent.com/jotoscano26-beep/Spiderofart/main/vitrine/20261202-0141_1xD3a0t5.jpg",
-      "publicado_em": "2026-12-02T01:41:47-03:00",
-      "origem": "Luzes da cidade",
-      "drive_id": "1xD3a0t5YVY7kAHM7qLGnaOfDmNqHhWgi"
     }
   ]
 }
