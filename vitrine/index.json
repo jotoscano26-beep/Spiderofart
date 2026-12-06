@@ -1,7 +1,14 @@
 {
-  "atualizado_em": "2026-12-06T00:01:05-03:00",
+  "atualizado_em": "2026-12-06T13:07:58-03:00",
   "total": 10,
   "itens": [
+    {
+      "arquivo": "vitrine/20261206-1307_186PG5z0.jpg",
+      "url": "https://raw.githubusercontent.com/jotoscano26-beep/Spiderofart/main/vitrine/20261206-1307_186PG5z0.jpg",
+      "publicado_em": "2026-12-06T13:07:49-03:00",
+      "origem": "(Não) é de comer #2",
+      "drive_id": "186PG5z065flyW-XInPIk0681nE6BS_N0"
+    },
     {
       "arquivo": "vitrine/20261206-0000_1zEVshp2.jpg",
       "url": "https://raw.githubusercontent.com/jotoscano26-beep/Spiderofart/main/vitrine/20261206-0000_1zEVshp2.jpg",
@@ -64,13 +71,6 @@
       "publicado_em": "2026-12-02T12:02:56-03:00",
       "origem": "IMG_20260106_123849.jpg",
       "drive_id": "1zmHXbUVXDxkQY-lyveqOcUOIZnFyE-Mu"
-    },
-    {
-      "arquivo": "vitrine/20261202-0142_1Zg5vqpk.jpg",
-      "url": "https://raw.githubusercontent.com/jotoscano26-beep/Spiderofart/main/vitrine/20261202-0142_1Zg5vqpk.jpg",
-      "publicado_em": "2026-12-02T01:42:34-03:00",
-      "origem": "Encomenda Larissa, doguinhos",
-      "drive_id": "1Zg5vqpkuqRIF7OehAZ0fC0N0UDYkTumW"
     }
   ]
 }
