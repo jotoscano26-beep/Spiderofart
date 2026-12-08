@@ -1,7 +1,14 @@
 {
-  "atualizado_em": "2026-12-08T03:16:35-03:00",
+  "atualizado_em": "2026-12-08T13:12:18-03:00",
   "total": 13,
   "itens": [
+    {
+      "arquivo": "vitrine/20261208-1312_1UDfL5Hi.jpg",
+      "url": "https://raw.githubusercontent.com/jotoscano26-beep/Spiderofart/main/vitrine/20261208-1312_1UDfL5Hi.jpg",
+      "publicado_em": "2026-12-08T13:12:08-03:00",
+      "origem": "Figura-sentada-de-costas-em-interior-com-flores.jpg",
+      "drive_id": "1UDfL5HiWthuV6DqDAp3SooradoVTWP_h"
+    },
     {
       "arquivo": "vitrine/20261208-0316_19WuWDgx.jpg",
       "url": "https://raw.githubusercontent.com/jotoscano26-beep/Spiderofart/main/vitrine/20261208-0316_19WuWDgx.jpg",
@@ -85,13 +92,6 @@
       "publicado_em": "2026-12-03T00:00:11-03:00",
       "origem": "IMG_20260110_151257.jpg",
       "drive_id": "1p-GSD6qH4wjmB0lIVgnD9xO3nWfAO64C"
-    },
-    {
-      "arquivo": "vitrine/20261202-1202_1zmHXbUV.jpg",
-      "url": "https://raw.githubusercontent.com/jotoscano26-beep/Spiderofart/main/vitrine/20261202-1202_1zmHXbUV.jpg",
-      "publicado_em": "2026-12-02T12:02:56-03:00",
-      "origem": "IMG_20260106_123849.jpg",
-      "drive_id": "1zmHXbUVXDxkQY-lyveqOcUOIZnFyE-Mu"
     }
   ]
 }
